@@ -25,8 +25,7 @@ export default function HeroSection() {
         <h1>Reclaim your disk space</h1>
         <p className="hero-lede">
           Map your entire disk, find junk files, spot duplicates, and reclaim
-          gigabytes. Free and open source. No account, no license key, no
-          analytics.
+          gigabytes. Free and open source.
         </p>
         <div className="hero-actions">
           <ActionLink href={DOWNLOAD_URL} size="lg">
