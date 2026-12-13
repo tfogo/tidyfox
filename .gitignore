@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Override global gitignore Icon? rule (which matches icons/ folder)
+!public/icons/
+!website/public/icons/
+!src-tauri/icons/
+# Untracked icon design sources (only the generated icons are committed)
+src-tauri/icons/Icon Exports/
+src-tauri/icons/Icon-iOS-*.png
+src-tauri/icons/Untitled.icon/
+src-tauri/icons/arrow-logo.png
+src-tauri/icons/icon-preview.png
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test coverage
+coverage
+coverage-rust
+
+# Build output
+*.tsbuildinfo
+
+# Local secrets and databases
+.env
+.env.*
+!.env.example
+*.db

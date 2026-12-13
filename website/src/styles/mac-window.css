@@ -1,0 +1,59 @@
+/* ============================================ */
+/* macOS-style window (MacWindow.tsx)           */
+/* ============================================ */
+
+.mac-window {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.13);
+    border-radius: 10px;
+    background: #0b0b10;
+    box-shadow:
+        0 0 0 1px rgb(0 0 0 / 0.45),
+        0 24px 48px -12px rgb(0 0 0 / 0.55),
+        0 48px 96px -24px rgb(0 0 0 / 0.45);
+}
+
+.mac-window__titlebar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 14px;
+    background: #050505;
+}
+
+.mac-window__control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.35);
+}
+
+/* macOS window control colours */
+.mac-window__control--close {
+    background: #ff5f57;
+}
+
+.mac-window__control--minimize {
+    background: #febc2e;
+}
+
+.mac-window__control--zoom {
+    background: #28c840;
+}
+
+.mac-window__body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 640px) {
+    .mac-window {
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,39 @@
+.docs-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.docs-header__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-header__logo {
+  width: 24px;
+  height: 24px;
+}
+
+.docs-header__title {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.docs-header__right {
+  display: flex;
+  align-items: center;
+}
+
+

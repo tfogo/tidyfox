@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Folder Access Descriptions -->
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+    <key>NSMoviesFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+    <key>NSMusicFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+    <key>NSPicturesFolderUsageDescription</key>
+    <string>TidyFox needs access to analyze disk usage and help you clean up files.</string>
+</dict>
+</plist>
+

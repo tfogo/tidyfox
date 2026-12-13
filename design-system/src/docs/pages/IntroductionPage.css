@@ -1,0 +1,71 @@
+.intro-page__title {
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: 8px;
+}
+
+.intro-page__subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.intro-page__section {
+  margin-bottom: 32px;
+}
+
+.intro-page__section h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.intro-page__section p {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: 16px;
+}
+
+.intro-page__section code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: 1px 5px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  color: var(--accent);
+}
+
+.intro-page__principles {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-page__principles li {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.intro-page__principles li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.intro-page__principles strong {
+  color: var(--text-primary);
+  font-weight: var(--font-semibold);
+}

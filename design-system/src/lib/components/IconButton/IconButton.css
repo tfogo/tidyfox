@@ -1,0 +1,59 @@
+.vulpes-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  font: inherit;
+  line-height: var(--leading-none);
+}
+
+/* Default variant */
+.vulpes-icon-button--default {
+  border: 1px solid var(--border);
+}
+
+.vulpes-icon-button--default:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+/* Ghost variant */
+.vulpes-icon-button--ghost {
+  border: 1px solid transparent;
+}
+
+.vulpes-icon-button--ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Sizes */
+.vulpes-icon-button--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.875rem;
+}
+
+.vulpes-icon-button--md {
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+}
+
+.vulpes-icon-button--lg {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+/* Disabled */
+.vulpes-icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

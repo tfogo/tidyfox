@@ -1,0 +1,122 @@
+/* ============================================ */
+/* Hero                                         */
+/* ============================================ */
+
+/* Headline and calls to action over a faded map of a demo disk
+   (HeroBackdrop.tsx). With a mouse, a circle around the pointer
+   shows the map in colour. */
+
+.hero {
+    --spot-x: 50%;
+    --spot-y: 45%;
+    --spot-radius: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: min(72vh, 680px);
+    padding: 8rem 1.25rem 4.5rem;
+    overflow: hidden;
+    /* Same as the feature tour below, so the two sections meet without a seam */
+    background: var(--bg-dark);
+}
+
+/* Darker patch behind the text so it stays readable over the map */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 42% 38% at 50% 52%, rgb(10 10 10 / 0.8), rgb(10 10 10 / 0) 100%);
+}
+
+.hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Fade the map out towards the edges, completely by the bottom of the hero */
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 75%);
+}
+
+.hero-backdrop__map {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-backdrop__map--dim {
+    opacity: 0.32;
+    filter: grayscale(1) brightness(0.65);
+}
+
+.hero-backdrop__map--lit {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    -webkit-mask-image: radial-gradient(circle var(--spot-radius) at var(--spot-x) var(--spot-y), #000, transparent);
+    mask-image: radial-gradient(circle var(--spot-radius) at var(--spot-x) var(--spot-y), #000, transparent);
+}
+
+.hero[data-spotlight] .hero-backdrop__map--lit {
+    opacity: 0.5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 58rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: var(--font-system-mono);
+    font-size: clamp(2.75rem, 7vw, 6.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.hero-lede {
+    max-width: 41rem;
+    margin: 1.4rem auto 0;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.65;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+}
+
+/* Solid button backgrounds so the map doesn't show through them */
+.hero-actions .vulpes-button {
+    background-color: rgb(14 14 14);
+}
+
+.hero-actions .vulpes-button--primary:hover {
+    background-color: rgb(28 28 28);
+}
+
+@media (max-width: 640px) {
+    .hero {
+        min-height: 0;
+        padding: 6.75rem 1rem 3rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-backdrop__map--lit {
+        transition: none;
+    }
+}

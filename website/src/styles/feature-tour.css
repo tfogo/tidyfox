@@ -1,0 +1,146 @@
+/* ============================================ */
+/* Feature tour (FeatureTour.tsx)               */
+/* ============================================ */
+
+.feature-tour {
+    padding: 2.5rem 2rem 6rem;
+    background: var(--bg-dark);
+}
+
+.feature-tour__desktop {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.feature-tour__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.feature-tour__tab {
+    margin-bottom: -1px;
+    padding: 0.95rem 1.15rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    font-family: var(--font-system-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-tour__tab:hover {
+    color: var(--text-secondary);
+}
+
+.feature-tour__tab[aria-selected='true'] {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+.feature-tour__tab:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
+/* Room for two lines, so the window doesn't jump when the summary changes */
+.feature-tour__summary {
+    max-width: 52ch;
+    min-height: calc(2 * 1.7em);
+    margin: 1.75rem auto;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.feature-tour__stage {
+    position: relative;
+    height: clamp(440px, calc(100vh - 20rem), 690px);
+}
+
+.feature-tour__screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.feature-tour__screen[data-shown] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+}
+
+/* Narrow screens: stacked cards instead of tabs */
+
+.feature-tour__stack {
+    display: none;
+}
+
+.feature-tour__card {
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.feature-tour__card + .feature-tour__card {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.feature-tour__card h3 {
+    margin-bottom: 0.6rem;
+    font-family: var(--font-system-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.feature-tour__card p {
+    max-width: 46ch;
+    margin: 0 auto 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.feature-tour__phone {
+    max-width: 360px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 10px;
+    background: #0d0d12;
+    text-align: left;
+    pointer-events: none;
+    box-shadow: 0 20px 40px -16px rgb(0 0 0 / 0.5);
+}
+
+@media (max-width: 768px) {
+    .feature-tour {
+        padding: 1rem 1.25rem 2rem;
+    }
+
+    .feature-tour__desktop {
+        display: none;
+    }
+
+    .feature-tour__stack {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-tour__tab,
+    .feature-tour__screen,
+    .feature-tour__screen[data-shown] {
+        transition: none;
+    }
+}

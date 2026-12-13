@@ -1,0 +1,41 @@
+# TidyFox
+
+> TidyFox is a free, open-source macOS app that cleans up your Mac in minutes. It finds and removes junk files, duplicates, and clutter to reclaim gigabytes of disk space.
+
+## About
+
+TidyFox is a native Mac app built for users who want a fast, simple way to free up storage without subscriptions or complex tools. It is free and open source under the MIT License; the source code is at https://github.com/tfogo/tidyfox.
+
+- Website: https://tidyfox.app
+- Source code: https://github.com/tfogo/tidyfox
+- Download: https://github.com/tfogo/tidyfox/releases/latest/download/TidyFox.dmg
+- Platform: macOS 12 or later, Apple Silicon
+- Privacy: the app makes no network requests (no analytics, no account, no update checks)
+- Status: a side project that isn't actively maintained; no support
+
+## Features
+
+### Disk Explorer
+Interactive visual treemap showing exactly where storage is going. Click any block to drill down into folders. Color-coded by file type.
+
+### Smart Scan
+One-click scan that finds all junk and presents a summary. Review the selected items, then click Clean.
+
+### Junk Cleaner
+Removes user and app caches, log files, crash reports, Xcode and developer caches, Docker data, old installer disk images and the Trash.
+
+### Duplicate Finder
+Uses content-based hashing to find exact duplicate files across all folders. Groups duplicates by type and size; you choose which copies to keep.
+
+### Large File Finder
+Surfaces large files (movies, disk images, downloads) sorted by size. Shows location and last accessed date.
+
+## Pricing
+
+- Price: Free and open source (MIT License)
+
+## Links
+
+- Homepage: https://tidyfox.app
+- Source code: https://github.com/tfogo/tidyfox
+- Download: https://github.com/tfogo/tidyfox/releases/latest/download/TidyFox.dmg

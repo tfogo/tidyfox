@@ -1,0 +1,51 @@
+{
+  "name": "tidyfox",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tfogo/tidyfox.git"
+  },
+  "homepage": "https://tidyfox.app",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run src/utils.test.ts src/lib/breadcrumbs.test.ts",
+    "test:components": "vitest run src/components/__tests__/*.test.tsx",
+    "test:integration": "vitest run src/integration/*.test.tsx",
+    "test:rust": "cd src-tauri && cargo test --lib",
+    "test:rust:coverage": "cd src-tauri && cargo llvm-cov --lib && cargo llvm-cov --lib --html --output-dir ../coverage-rust --no-run",
+    "test:all": "./scripts/test-all.sh",
+    "test:all:quick": "./scripts/test-all.sh --quick",
+    "ds:dev": "cd design-system && npm run dev"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "lucide-react": "^0.562.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "jsdom": "^27.4.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vitest": "^4.0.18"
+  }
+}

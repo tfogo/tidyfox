@@ -1,0 +1,86 @@
+/* ============================================
+   App Embed Layer
+   All app CSS is imported into a cascade layer so
+   unlayered website CSS always wins over it.
+   ============================================ */
+
+@import '@app/App.css' layer(app-embed);
+@import '@app/styles/Explorer.css' layer(app-embed);
+@import '@app/styles/JunkScanner.css' layer(app-embed);
+@import '@app/styles/Duplicates.css' layer(app-embed);
+@import '@app/styles/LargeFiles.css' layer(app-embed);
+@import '@app/styles/DiskExplorer.css' layer(app-embed);
+@import '@app/styles/ContextMenu.css' layer(app-embed);
+
+/* Scope compat-tokens to preview containers only (NOT :root) */
+.app-preview-embed {
+  /* Same rendering as the app's body (App.css); the app's sans and mono
+     fonts both map to the site's UI font */
+  font-family: var(--font-ui);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  line-height: var(--leading-normal);
+
+  /* Surface aliases */
+  --bg-deep: var(--bg-primary);
+  --bg-card: var(--bg-secondary);
+  --bg-card-hover: var(--bg-tertiary);
+
+  /* Text alias */
+  --text-tertiary: var(--text-muted);
+
+  /* Border alias */
+  --border-subtle: oklch(20% 0 0);
+
+  /* Radius aliases */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+
+  /* Gradients (app-specific, not in Vulpes) */
+  --gradient-accent: linear-gradient(135deg, oklch(67.3% 0.199 38.6) 0%, oklch(74.5% 0.155 43.2) 100%);
+  --gradient-card: none;
+}
+
+/* A preview fills its container and never scrolls the page */
+.app-preview-embed {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* Fix app layout styles that assume full viewport */
+.app-preview-embed .explorer-page {
+  height: 100%;
+  padding-top: 0;
+  overflow: hidden;
+}
+
+/* Let the treemap shrink to the preview's height */
+.app-preview-embed .treemap-container-wrapper {
+  min-height: 0;
+}
+
+/* Back, Continue and delete buttons don't do anything in a preview */
+.app-preview-embed .back-chevron,
+.app-preview-embed .explorer-btn-next,
+.app-preview-embed .explorer-header-right .vulpes-button[class*="primary"]:not(.explorer-btn-next),
+.app-preview-embed .explorer-header-right .vulpes-button[class*="danger"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* No dialogs in previews */
+.app-preview-embed .vulpes-modal-overlay {
+  display: none;
+}
+
+.app-preview-embed .explorer-header {
+  margin-bottom: 0.5rem;
+}
+
+/* More breathing room for treemap labels in the smaller preview container */
+.app-preview-embed .treemap-container {
+  --treemap-label-inset: 5;
+}

@@ -1,0 +1,102 @@
+/* ============================================ */
+/* FAQ (FaqSection.tsx)                         */
+/* ============================================ */
+
+.faq {
+    background: var(--bg-deep);
+}
+
+.faq-list {
+    max-width: 45rem;
+    margin-inline: auto;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.faq-question {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-question summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.2rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.faq-question summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question summary:hover {
+    color: var(--text-secondary);
+}
+
+.faq-question summary:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.faq-question__icon {
+    flex: none;
+    color: var(--text-secondary);
+    transition: transform 0.25s ease;
+}
+
+.faq-question[open] .faq-question__icon {
+    transform: rotate(180deg);
+}
+
+.faq-question__answer {
+    padding-bottom: 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.faq-question__answer a {
+    color: var(--accent-primary);
+}
+
+.faq-question__answer a:hover {
+    color: var(--accent-secondary);
+}
+
+/* Animate opening and closing where the browser supports it */
+@supports (interpolate-size: allow-keywords) {
+    .faq-list {
+        interpolate-size: allow-keywords;
+    }
+
+    .faq-question::details-content {
+        height: 0;
+        overflow: clip;
+        transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+
+    .faq-question[open]::details-content {
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .faq {
+        padding: 3rem 1.25rem;
+    }
+
+    .faq-question summary {
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-question__icon,
+    .faq-question::details-content {
+        transition: none;
+    }
+}

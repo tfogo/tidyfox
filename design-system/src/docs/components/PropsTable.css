@@ -1,0 +1,39 @@
+.props-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.props-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.props-table td {
+  padding: 8px 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.props-table code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 1px 5px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  color: var(--accent);
+}
+
+.props-table__none {
+  color: var(--text-muted);
+}

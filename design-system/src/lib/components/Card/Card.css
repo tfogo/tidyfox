@@ -1,0 +1,41 @@
+.vulpes-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.vulpes-card--no-border {
+  border-color: transparent;
+}
+
+/* Variants */
+.vulpes-card--elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.vulpes-card--interactive {
+  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+
+.vulpes-card--interactive:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+/* Padding */
+.vulpes-card--padding-sm {
+  padding: 0.75rem;
+}
+
+.vulpes-card--padding-md {
+  padding: 1rem;
+}
+
+.vulpes-card--padding-lg {
+  padding: 1.5rem;
+}
+
+.vulpes-card--padding-none {
+  padding: 0;
+}

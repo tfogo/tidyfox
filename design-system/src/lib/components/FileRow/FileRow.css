@@ -1,0 +1,130 @@
+.vulpes-file-row {
+  display: grid;
+  grid-template-columns: auto 32px 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  background: var(--bg-secondary);
+}
+
+.vulpes-file-row:hover {
+  background: var(--bg-hover);
+}
+
+.vulpes-file-row--selected {
+  background: var(--accent-subtle);
+}
+
+.vulpes-file-row--selected:hover {
+  background: var(--accent-subtle);
+}
+
+/* Checkbox */
+.vulpes-file-row__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.vulpes-file-row__checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.vulpes-file-row__checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+/* Icon */
+.vulpes-file-row__icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Info */
+.vulpes-file-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.vulpes-file-row__name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vulpes-file-row__path {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Meta */
+.vulpes-file-row__meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Size */
+.vulpes-file-row__size {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Actions */
+.vulpes-file-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Without checkbox: adjust grid */
+.vulpes-file-row:not(:has(.vulpes-file-row__checkbox)) {
+  grid-template-columns: 32px 1fr auto auto;
+}
+
+/* Without icon: adjust grid */
+.vulpes-file-row:not(:has(.vulpes-file-row__icon)) {
+  grid-template-columns: auto 1fr auto auto;
+}
+
+/* Without checkbox and icon */
+.vulpes-file-row:not(:has(.vulpes-file-row__checkbox)):not(:has(.vulpes-file-row__icon)) {
+  grid-template-columns: 1fr auto auto;
+}

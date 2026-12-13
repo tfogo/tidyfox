@@ -1,0 +1,82 @@
+.vulpes-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.vulpes-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  min-width: 180px;
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.vulpes-dropdown__trigger:hover {
+  border-color: var(--border-medium);
+}
+
+.vulpes-dropdown__trigger-label {
+  flex: 1;
+  text-align: left;
+}
+
+.vulpes-dropdown__trigger-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.vulpes-dropdown--open .vulpes-dropdown__trigger-icon {
+  transform: rotate(180deg);
+}
+
+.vulpes-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius);
+  padding: 0.25rem;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+  min-width: 100%;
+}
+
+.vulpes-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.vulpes-dropdown__item:hover {
+  background: var(--bg-hover);
+}
+
+.vulpes-dropdown__item--selected {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.vulpes-dropdown__item-icon {
+  display: flex;
+  align-items: center;
+}

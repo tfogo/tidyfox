@@ -1,0 +1,80 @@
+.vulpes-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.vulpes-breadcrumb--scrollable {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vulpes-breadcrumb--scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.vulpes-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vulpes-breadcrumb__item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.vulpes-breadcrumb__item--active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.vulpes-breadcrumb__item--active:disabled {
+  cursor: default;
+}
+
+.vulpes-breadcrumb__item--active:disabled:hover {
+  background: none;
+}
+
+.vulpes-breadcrumb__item-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.vulpes-breadcrumb__item-label {
+  overflow: hidden;
+}
+
+.vulpes-breadcrumb__separator {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Condensable items — max-width animates between truncated and natural */
+.vulpes-breadcrumb__item--condensable {
+  overflow: hidden;
+  transition: max-width 150ms ease;
+}
+
+/* Truncated state — fade out text at the edge */
+.vulpes-breadcrumb__item--truncated .vulpes-breadcrumb__item-label {
+  mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+}

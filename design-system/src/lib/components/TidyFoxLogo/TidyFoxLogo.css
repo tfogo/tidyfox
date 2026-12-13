@@ -1,0 +1,22 @@
+.vulpes-tidyfox-logo {
+  color: var(--accent);
+}
+
+.vulpes-tidyfox-logo-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.vulpes-tidyfox-logo-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vulpes-tidyfox-logo-text {
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+}

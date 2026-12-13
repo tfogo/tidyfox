@@ -1,0 +1,25 @@
+/* ============================================
+   COMPAT TOKENS — older token names the app's styles still use, mapped to Vulpes tokens
+   ============================================ */
+
+:root {
+  /* Surface aliases */
+  --bg-deep: var(--bg-primary);
+  --bg-card: var(--bg-secondary);
+  --bg-card-hover: var(--bg-tertiary);
+
+  /* Text alias */
+  --text-tertiary: var(--text-muted);
+
+  /* Border alias */
+  --border-subtle: oklch(20% 0 0);
+
+  /* Radius aliases */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+
+  /* Gradients (app-specific, not in Vulpes) */
+  --gradient-accent: linear-gradient(135deg, oklch(67.3% 0.199 38.6) 0%, oklch(74.5% 0.155 43.2) 100%);
+  --gradient-card: none;
+}

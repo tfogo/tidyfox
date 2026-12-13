@@ -1,0 +1,359 @@
+name: Build and Release
+
+# Releases are built only from version tags. The workflow builds the app, signs and notarizes
+# it, and publishes TidyFox.dmg on a GitHub Release. A tag containing "-" (e.g. v1.0.1-rc.1)
+# is a dry run: everything is built and verified and kept as a workflow artifact, but no
+# GitHub Release is created. See RELEASING.md.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    environment: release
+    permissions:
+      contents: write
+    timeout-minutes: 60
+
+    steps:
+      - name: Check required secrets
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          MISSING=0
+          for NAME in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY \
+            APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!NAME:-}" ]; then
+              echo "::error::Required secret $NAME is empty or not set in the 'release' environment"
+              MISSING=1
+            fi
+          done
+          if [ "$MISSING" -ne 0 ]; then
+            exit 1
+          fi
+          echo "✅ All required secrets are set"
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: stable
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Get version from tag
+        id: version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION="${REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building version: $VERSION"
+
+      - name: Verify version consistency
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Dry-run tags (v1.0.1-rc.1) are checked against the base version (1.0.1)
+          TAG_VERSION="${VERSION%%-*}"
+          
+          # Extract versions from files
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAURI_VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          CARGO_VERSION=$(grep '^version' src-tauri/Cargo.toml | head -1 | sed 's/version = "\(.*\)"/\1/')
+          
+          echo "Tag version: $TAG_VERSION"
+          echo "package.json: $PKG_VERSION"
+          echo "tauri.conf.json: $TAURI_VERSION"
+          echo "Cargo.toml: $CARGO_VERSION"
+          
+          MISMATCH=0
+          
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "❌ ERROR: package.json version ($PKG_VERSION) doesn't match tag ($TAG_VERSION)"
+            MISMATCH=1
+          fi
+          
+          if [ "$TAURI_VERSION" != "$TAG_VERSION" ]; then
+            echo "❌ ERROR: tauri.conf.json version ($TAURI_VERSION) doesn't match tag ($TAG_VERSION)"
+            MISMATCH=1
+          fi
+          
+          if [ "$CARGO_VERSION" != "$TAG_VERSION" ]; then
+            echo "❌ ERROR: Cargo.toml version ($CARGO_VERSION) doesn't match tag ($TAG_VERSION)"
+            MISMATCH=1
+          fi
+          
+          if [ $MISMATCH -eq 1 ]; then
+            echo ""
+            echo "Please run: ./scripts/bump-version.sh $TAG_VERSION"
+            echo "Then commit and push before tagging."
+            exit 1
+          fi
+          
+          echo "✅ All version numbers match tag v$TAG_VERSION"
+
+      - name: Extract release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Uses the CHANGELOG.md entry for the base version, so a dry run
+          # produces exactly the notes the final release will show.
+          node scripts/release-notes.js "${VERSION%%-*}" --md release-notes.md
+          echo "Release notes (Markdown):"
+          cat release-notes.md
+
+      - name: Import Apple Certificate
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          # Create a temporary keychain
+          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          KEYCHAIN_PASSWORD=$(openssl rand -base64 24)
+          
+          # Create and configure keychain
+          security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+          security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+          
+          # Import certificate
+          echo "$APPLE_CERTIFICATE" | base64 --decode > $RUNNER_TEMP/certificate.p12
+          security import $RUNNER_TEMP/certificate.p12 \
+            -P "$APPLE_CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k $KEYCHAIN_PATH
+          
+          # Get existing keychains and add our keychain to the list
+          security list-keychain -d user -s $KEYCHAIN_PATH $(security list-keychain -d user | tr -d '"')
+          
+          # Make it the default keychain
+          security default-keychain -s $KEYCHAIN_PATH
+          
+          # Allow codesign to access the key without prompting
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+          
+          # Verify certificate is available globally (not just in specific keychain)
+          echo "Checking certificate availability..."
+          security find-identity -v -p codesigning
+          
+          # Clean up
+          rm -f $RUNNER_TEMP/certificate.p12
+
+      - name: Build Tauri App (with signing and notarization)
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: npm run tauri build
+
+      - name: Create Custom DMG with Background
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          # Install create-dmg
+          brew install create-dmg
+          
+          # Remove the Tauri-generated DMG (we'll create our own)
+          rm -f src-tauri/target/release/bundle/dmg/*.dmg
+          
+          # Create DMG with proper background and layout
+          create-dmg \
+            --volname "TidyFox" \
+            --volicon "src-tauri/icons/icon.icns" \
+            --background "src-tauri/dmg/background.png" \
+            --window-pos 200 120 \
+            --window-size 660 400 \
+            --icon-size 80 \
+            --icon "TidyFox.app" 150 185 \
+            --hide-extension "TidyFox.app" \
+            --app-drop-link 510 185 \
+            --codesign "$APPLE_SIGNING_IDENTITY" \
+            "TidyFox.dmg" \
+            "src-tauri/target/release/bundle/macos/TidyFox.app"
+          
+          echo "Custom DMG created with background"
+          ls -la TidyFox.dmg
+
+      - name: Notarize DMG
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          # Verify signature
+          echo "Verifying DMG signature..."
+          codesign -dv --verbose=2 TidyFox.dmg
+          
+          # Notarize the DMG
+          echo "Notarizing DMG..."
+          xcrun notarytool submit TidyFox.dmg \
+            --apple-id "$APPLE_ID" \
+            --password "$APPLE_PASSWORD" \
+            --team-id "$APPLE_TEAM_ID" \
+            --wait
+          
+          # Staple the notarization ticket
+          echo "Stapling notarization ticket..."
+          xcrun stapler staple TidyFox.dmg
+          
+          # Verify notarization
+          echo "Verifying notarization..."
+          spctl -a -t open --context context:primary-signature -v TidyFox.dmg
+
+      - name: Verify Signing and Notarization
+        run: |
+          set -e  # Exit on any error
+          
+          echo "=========================================="
+          echo "Verifying App Signing and Notarization"
+          echo "=========================================="
+          
+          APP_PATH="src-tauri/target/release/bundle/macos/TidyFox.app"
+          
+          # Check app is signed with Developer ID (not ad-hoc)
+          echo "Checking app signature..."
+          APP_SIGNATURE=$(codesign -dv --verbose=2 "$APP_PATH" 2>&1)
+          echo "$APP_SIGNATURE"
+          
+          if echo "$APP_SIGNATURE" | grep -q "Signature=adhoc"; then
+            echo "❌ ERROR: App is only ad-hoc signed, not signed with Developer ID!"
+            exit 1
+          fi
+          
+          if ! echo "$APP_SIGNATURE" | grep -q "Authority=Developer ID Application"; then
+            echo "❌ ERROR: App is not signed with Developer ID Application certificate!"
+            exit 1
+          fi
+          
+          echo "✅ App is signed with Developer ID"
+          
+          # Check app is notarized
+          echo ""
+          echo "Checking app notarization..."
+          APP_GATEKEEPER=$(spctl -a -t exec -vv "$APP_PATH" 2>&1) || true
+          echo "$APP_GATEKEEPER"
+          
+          if ! echo "$APP_GATEKEEPER" | grep -q "source=Notarized Developer ID"; then
+            echo "❌ ERROR: App is not notarized!"
+            exit 1
+          fi
+          
+          echo "✅ App is notarized"
+          
+          echo ""
+          echo "=========================================="
+          echo "Verifying DMG Signing and Notarization"
+          echo "=========================================="
+          
+          # Check DMG is signed with Developer ID
+          echo "Checking DMG signature..."
+          DMG_SIGNATURE=$(codesign -dv --verbose=2 TidyFox.dmg 2>&1)
+          echo "$DMG_SIGNATURE"
+          
+          if ! echo "$DMG_SIGNATURE" | grep -q "Authority=Developer ID Application"; then
+            echo "❌ ERROR: DMG is not signed with Developer ID Application certificate!"
+            exit 1
+          fi
+          
+          echo "✅ DMG is signed with Developer ID"
+          
+          # Check DMG is notarized
+          echo ""
+          echo "Checking DMG notarization..."
+          DMG_GATEKEEPER=$(spctl -a -t open --context context:primary-signature -v TidyFox.dmg 2>&1) || true
+          echo "$DMG_GATEKEEPER"
+          
+          if ! echo "$DMG_GATEKEEPER" | grep -q "source=Notarized Developer ID"; then
+            echo "❌ ERROR: DMG is not notarized!"
+            exit 1
+          fi
+          
+          echo "✅ DMG is notarized"
+          
+          echo ""
+          echo "=========================================="
+          echo "✅ All signing and notarization checks passed!"
+          echo "=========================================="
+
+      - name: Prepare release assets
+        run: |
+          # The DMG keeps the same name in every release, so
+          # https://github.com/tfogo/tidyfox/releases/latest/download/TidyFox.dmg always works
+          shasum -a 256 TidyFox.dmg > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TidyFox-macOS
+          if-no-files-found: error
+          path: |
+            TidyFox.dmg
+            SHA256SUMS.txt
+            release-notes.md
+
+      - name: Create GitHub Release
+        if: ${{ !contains(github.ref_name, '-') }}
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          name: TidyFox ${{ steps.version.outputs.version }}
+          body_path: release-notes.md
+          draft: false
+          make_latest: true
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          files: |
+            TidyFox.dmg
+            SHA256SUMS.txt
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [[ "$VERSION" == *-* ]]; then
+            {
+              echo "## TidyFox dry run complete ($VERSION)"
+              echo ""
+              echo "No GitHub Release was created. The DMG, checksums and release notes are in the TidyFox-macOS artifact."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## TidyFox $VERSION released"
+            echo ""
+            echo "- Release: https://github.com/tfogo/tidyfox/releases/tag/v${VERSION}"
+            echo "- Latest download: https://github.com/tfogo/tidyfox/releases/latest/download/TidyFox.dmg"
+          } >> "$GITHUB_STEP_SUMMARY"

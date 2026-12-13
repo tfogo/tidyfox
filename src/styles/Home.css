@@ -1,0 +1,104 @@
+/* ============================================
+   HOME PAGE
+   ============================================ */
+
+.home-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0.75rem 1.25rem 1rem;
+  padding-top: calc(0.75rem + 28px);
+  background: var(--bg-primary);
+}
+
+/* Title bar drag region - allows window dragging */
+.title-bar-drag-region {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  -webkit-app-region: drag;
+  z-index: 1;
+}
+
+/* Top Bar Buttons */
+.top-bar-buttons {
+  position: absolute;
+  top: calc(8px + 28px);
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  -webkit-app-region: no-drag;
+}
+
+/* Content */
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  -webkit-app-region: no-drag;
+  position: relative;
+  z-index: 1;
+}
+
+/* Actions */
+.home-actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* Override Vulpes button internals for the rich action buttons */
+.home-action-btn {
+  padding: 0.875rem 1rem;
+}
+
+.home-action-btn .vulpes-button__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.home-action-text {
+  text-align: left;
+  flex: 1;
+}
+
+.home-action-title {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  margin-bottom: 0.25rem;
+}
+
+.home-action-sub {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  opacity: 0.7;
+}
+
+.home-action-arrow {
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: transform 0.15s ease;
+}
+
+.home-action-btn:hover .home-action-arrow {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+
+

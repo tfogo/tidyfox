@@ -1,0 +1,220 @@
+/* ============================================
+   SETTINGS PAGE STYLES
+   ============================================ */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: calc(0.75rem + 28px);
+  position: relative;
+  overflow: hidden;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem 0.75rem;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+.settings-header h1 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0;
+  -webkit-app-region: no-drag;
+}
+
+.settings-content {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+}
+
+.settings-content > * + * {
+  margin-top: 1rem;
+}
+
+.settings-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.settings-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.settings-section-header h2 {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  margin: 0;
+}
+
+.settings-section-header svg {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.settings-section-content {
+  padding: 0;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.setting-label {
+  font-size: var(--text-md);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+}
+
+.setting-value {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.setting-value.success {
+  color: var(--success);
+  font-weight: var(--font-semibold);
+}
+
+.setting-link {
+  font-size: var(--text-base);
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.setting-link:hover {
+  color: var(--accent-light);
+  text-decoration: underline;
+}
+
+.setting-description {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+.setting-description.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  word-break: break-all;
+}
+
+.setting-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.setting-input {
+  width: 80px;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease;
+  font-family: inherit;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+
+.setting-input::-webkit-outer-spin-button,
+.setting-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.setting-input:hover {
+  border-color: var(--border-medium);
+}
+
+.setting-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.setting-unit {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  min-width: 45px;
+}
+
+/* Permissions Test Full Screen in Settings */
+.settings-page .permissions-test-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: var(--bg-primary);
+}
+
+.settings-page .permissions-test-fullscreen .permission-page {
+  min-height: 100vh;
+}
+
+.settings-page .permissions-test-close {
+  position: fixed;
+  top: calc(28px + 1rem);
+  right: 1rem;
+  z-index: 1001;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--text-2xl);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-page .permissions-test-close:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+

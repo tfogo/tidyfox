@@ -1,0 +1,25 @@
+# cargo-about configuration for THIRD_PARTY_LICENSES.md
+# Used by scripts/generate-third-party-licenses.sh; see that script for prerequisites.
+
+# TidyFox ships only for Apple Silicon Macs: list the crates compiled for that target.
+targets = ["aarch64-apple-darwin"]
+
+# Test-only crates are not part of the app.
+ignore-dev-dependencies = true
+
+# Licenses accepted for Rust dependencies, in order of preference (for crates offered under
+# a choice of licenses, the first accepted one is listed). All allow distributing TidyFox
+# under the MIT License. A dependency under any other license makes
+# `cargo about generate` fail; review it before adding its license here.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "BSD-3-Clause",
+    "MPL-2.0",
+    "BSL-1.0",
+]
+
+# The app's own crate (publish = false in src-tauri/Cargo.toml) is not third-party: leave it out.
+[private]
+ignore = true

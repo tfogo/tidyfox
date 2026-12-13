@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "useDefineForClassFields": true,
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "baseUrl": ".",
+    "paths": {
+      "@vulpes/*": ["../design-system/src/lib/*"],
+      "@app/*": ["../src/*"],
+      "@tauri-apps/api/core": ["./src/stubs/tauri.ts"]
+    }
+  },
+  "include": ["src", "../design-system/src/lib", "../src"],
+  "exclude": ["../src/App.tsx", "../src/hooks", "../src/**/__tests__", "../src/**/*.test.*", "../src/test"]
+}

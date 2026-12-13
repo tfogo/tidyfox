@@ -1,0 +1,33 @@
+/* ============================================
+   VULPES COLOR TOKENS
+   ============================================ */
+
+:root {
+  /* Surfaces */
+  --bg-primary: oklch(0% 0 0);
+  --bg-secondary: oklch(14.5% 0 0);
+  --bg-tertiary: oklch(21% 0.006 285.885);
+  --bg-hover: oklch(21% 0.006 285.885);
+
+  /* Text */
+  --text-primary: oklch(97% 0 0);
+  --text-secondary: oklch(70.8% 0 0);
+  --text-muted: oklch(55.6% 0 0);
+
+  /* Accent — TidyFox orange */
+  --accent: oklch(67.3% 0.199 38.6);
+  --accent-light: oklch(74.5% 0.155 43.2);
+  --accent-dark: oklch(58.5% 0.19 34.8);
+  --accent-subtle: oklch(67.3% 0.199 38.6 / 0.1);
+  --accent-glow: oklch(67.3% 0.199 38.6 / 0.25);
+
+  /* Semantic */
+  --success: oklch(79.2% 0.209 151.711);
+  --success-subtle: oklch(79.2% 0.209 151.711 / 0.1);
+  --warning: oklch(85.2% 0.199 91.936);
+  --destructive: oklch(70.4% 0.191 22.216);
+
+  /* Borders */
+  --border: oklch(26.9% 0 0);
+  --border-medium: oklch(31% 0 0);
+}

@@ -1,0 +1,254 @@
+.vulpes-split-button {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--radius);
+}
+
+.vulpes-split-button__toggle-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.vulpes-split-button__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 1px solid transparent;
+  border-right-color: transparent;
+  border-radius: var(--radius) 0 0 var(--radius);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: var(--leading-none);
+  white-space: nowrap;
+}
+
+.vulpes-split-button__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vulpes-split-button__divider {
+  width: 1px;
+}
+
+.vulpes-split-button__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 1px solid transparent;
+  border-left-color: transparent;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: inherit;
+  line-height: var(--leading-none);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.vulpes-split-button__toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vulpes-split-button__toggle-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vulpes-split-button__icon svg,
+.vulpes-split-button__toggle svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.15s ease;
+}
+
+.vulpes-split-button--open .vulpes-split-button__toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Variants — Primary */
+.vulpes-split-button--primary .vulpes-split-button__action,
+.vulpes-split-button--primary .vulpes-split-button__toggle {
+  background: var(--accent);
+  color: white;
+}
+
+.vulpes-split-button--primary .vulpes-split-button__divider {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.vulpes-split-button--primary .vulpes-split-button__action:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.vulpes-split-button--primary .vulpes-split-button__toggle:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+/* Variants — Secondary */
+.vulpes-split-button--secondary .vulpes-split-button__action,
+.vulpes-split-button--secondary .vulpes-split-button__toggle {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.vulpes-split-button--secondary .vulpes-split-button__action {
+  border-right-color: transparent;
+}
+
+.vulpes-split-button--secondary .vulpes-split-button__toggle {
+  border-left-color: transparent;
+}
+
+.vulpes-split-button--secondary .vulpes-split-button__divider {
+  background: var(--border);
+}
+
+.vulpes-split-button--secondary .vulpes-split-button__action:hover:not(:disabled) {
+  border-color: var(--border-medium);
+  border-right-color: transparent;
+  color: var(--text-primary);
+}
+
+.vulpes-split-button--secondary .vulpes-split-button__toggle:hover:not(:disabled) {
+  border-color: var(--border-medium);
+  border-left-color: transparent;
+  color: var(--text-primary);
+}
+
+/* Variants — Danger */
+.vulpes-split-button--danger .vulpes-split-button__action,
+.vulpes-split-button--danger .vulpes-split-button__toggle {
+  background: transparent;
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+.vulpes-split-button--danger .vulpes-split-button__action {
+  border-right-color: transparent;
+}
+
+.vulpes-split-button--danger .vulpes-split-button__toggle {
+  border-left-color: transparent;
+}
+
+.vulpes-split-button--danger .vulpes-split-button__divider {
+  background: var(--destructive);
+  opacity: 0.4;
+}
+
+.vulpes-split-button--danger .vulpes-split-button__action:hover:not(:disabled),
+.vulpes-split-button--danger .vulpes-split-button__toggle:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+/* Sizes — Small */
+.vulpes-split-button--sm .vulpes-split-button__action,
+.vulpes-split-button--sm .vulpes-split-button__toggle {
+  font-size: 0.8125rem;
+}
+
+.vulpes-split-button--sm .vulpes-split-button__action {
+  padding: 0.375rem 0.75rem;
+}
+
+.vulpes-split-button--sm .vulpes-split-button__toggle {
+  padding: 0.375rem 0.5rem;
+}
+
+/* Sizes — Medium */
+.vulpes-split-button--md .vulpes-split-button__action,
+.vulpes-split-button--md .vulpes-split-button__toggle {
+  font-size: 0.875rem;
+}
+
+.vulpes-split-button--md .vulpes-split-button__action {
+  padding: 0.5rem 1rem;
+}
+
+.vulpes-split-button--md .vulpes-split-button__toggle {
+  padding: 0.5rem 0.625rem;
+}
+
+/* Sizes — Large */
+.vulpes-split-button--lg .vulpes-split-button__action,
+.vulpes-split-button--lg .vulpes-split-button__toggle {
+  font-size: 0.9375rem;
+}
+
+.vulpes-split-button--lg .vulpes-split-button__action {
+  padding: 0.75rem 1.25rem;
+}
+
+.vulpes-split-button--lg .vulpes-split-button__toggle {
+  padding: 0.75rem 0.75rem;
+}
+
+/* Loading */
+.vulpes-split-button--loading {
+  cursor: wait;
+}
+
+.vulpes-split-button__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.vulpes-split-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Menu */
+.vulpes-split-button__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius);
+  padding: 0.25rem;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+  min-width: 100%;
+}
+
+.vulpes-split-button__item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vulpes-split-button__item:hover {
+  background: var(--bg-hover);
+}
+
+.vulpes-split-button__item--selected {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.vulpes-split-button__item-icon {
+  display: flex;
+  align-items: center;
+}

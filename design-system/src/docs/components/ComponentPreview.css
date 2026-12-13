@@ -1,0 +1,26 @@
+.component-preview {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: visible;
+  margin-bottom: 24px;
+}
+
+.component-preview__title {
+  padding: 8px 16px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.component-preview__body {
+  padding: 24px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,11 @@
+.docs-layout {
+  height: 100%;
+}
+
+.docs-layout__content {
+  margin-top: 48px;
+  margin-left: 260px;
+  padding: 32px 40px;
+  min-height: calc(100vh - 48px);
+  overflow-y: auto;
+}

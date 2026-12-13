@@ -1,0 +1,26 @@
+.vulpes-spinner {
+  border-style: solid;
+  border-color: var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Sizes */
+.vulpes-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.vulpes-spinner--md {
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+}
+
+.vulpes-spinner--lg {
+  width: 48px;
+  height: 48px;
+  border-width: 3px;
+}

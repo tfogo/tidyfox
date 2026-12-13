@@ -1,0 +1,640 @@
+/* ============================================
+   SMART SCAN PAGE
+   ============================================ */
+
+.scan-page.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.25rem 1rem;
+  padding-top: calc(0.75rem + 28px);
+}
+
+/* Header */
+.scan-header {
+  padding: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 10;
+  -webkit-app-region: drag;
+}
+
+.scan-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  -webkit-app-region: no-drag;
+}
+
+.scan-header-title svg {
+  color: var(--accent);
+}
+
+
+/* Content */
+.scan-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0 12px 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   NOTIFICATIONS
+   ============================================ */
+
+
+.result-notification {
+  padding: 10px 14px;
+  background: var(--success-subtle);
+  border: 1px solid oklch(72.3% 0.219 149.6 / 0.2);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+}
+
+.result-notification.has-failures {
+  background: oklch(78.9% 0.171 70.1 / 0.08);
+  border-color: oklch(78.9% 0.171 70.1 / 0.2);
+}
+
+.notification-success,
+.notification-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-base);
+}
+
+.notification-success {
+  color: var(--success);
+}
+
+.notification-warning {
+  color: var(--warning);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.notification-warning > span:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.failure-details {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.failure-details summary {
+  cursor: pointer;
+  font-size: var(--text-base);
+  color: var(--warning);
+}
+
+.failure-details ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.failure-details li {
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+  color: var(--text-secondary);
+}
+
+.failure-details li.more-items {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.scan-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px 14px;
+  min-height: 100px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.scan-hero-found {
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+}
+
+.scan-hero-found-value {
+  color: var(--accent);
+}
+
+.scan-hero.scanning .scan-hero-found-value {
+  color: var(--text-primary);
+}
+
+.scan-hero-found-text {
+  color: var(--text-secondary);
+}
+
+.scan-hero-selected {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+}
+
+.scan-hero-selected-value {
+  color: var(--success);
+}
+
+.scan-hero-selected-text {
+  color: var(--text-muted);
+}
+
+/* Cleaning state */
+.scan-hero-cleaning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.scan-hero-cleaning-animation {
+  color: var(--accent);
+}
+
+.scan-hero-cleaning-animation .spin {
+  animation: spin 0.8s linear infinite;
+}
+
+.scan-hero-cleaning-text {
+  text-align: center;
+}
+
+.scan-hero-cleaning-text .scan-hero-found-value {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--accent);
+}
+
+/* Cleanup complete state */
+.scan-hero-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scan-hero-complete-icon {
+  color: var(--success);
+  margin-bottom: 4px;
+}
+
+.scan-hero-complete .scan-hero-found {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.scan-hero-complete .scan-hero-found-value {
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  color: var(--success);
+}
+
+.scan-hero-complete .scan-hero-found-text {
+  font-size: var(--text-3xl);
+  color: var(--text-secondary);
+}
+
+.scan-hero-failures {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warning);
+  font-size: var(--text-md);
+}
+
+/* Hint text */
+.scan-hint {
+  text-align: center;
+  font-size: var(--text-md);
+  color: var(--text-muted);
+  margin: 0 0 12px 0;
+  font-weight: var(--font-medium);
+}
+
+/* ============================================
+   ITEM LIST
+   ============================================ */
+
+.scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+  margin-top: -4px;
+  max-width: 420px;
+  align-self: center;
+  width: 100%;
+}
+
+.scan-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 16px 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+  min-height: 68px;
+}
+
+.scan-item:hover:not(:disabled):not(.scan-active) {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+}
+
+.scan-item.scan-active {
+  cursor: default;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.scan-item.reviewed {
+  border-color: var(--border-medium);
+}
+
+.scan-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  flex: 1;
+}
+
+.scan-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.scan-item-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.scan-item-icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.scan-item-check {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 16px;
+  height: 16px;
+  background: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: oklch(100% 0 0);
+  border: 2px solid var(--bg-card);
+}
+
+.scan-item-check svg {
+  width: 10px;
+  height: 10px;
+}
+
+@keyframes iconPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.scan-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.scan-item-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.scan-item-found {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loading Dots — simple opacity animation */
+.loading-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.loading-dots span {
+  width: 4px;
+  height: 4px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  animation: dotFade 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotFade {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+.scan-item-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.scan-item-selected {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.scan-item-selected.has-selection {
+  color: var(--text-primary);
+}
+
+.scan-item-label {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   CLEANING STATE
+   ============================================ */
+
+.scan-item.cleaning {
+  opacity: 0.9;
+  cursor: default;
+}
+
+.scan-item-icon.cleaning-pulse {
+  animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+.scan-item-icon .spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scan-item-cleaning {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================================
+   CLEANUP RESULTS
+   ============================================ */
+
+.scan-item.cleanup-done {
+  cursor: default;
+}
+
+.scan-item.cleanup-done .scan-item-icon {
+  opacity: 0.6;
+}
+
+.scan-item-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.cleanup-success {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--success);
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+}
+
+.cleanup-failed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
+.scan-item.has-failures {
+  border-color: oklch(88.5% 0.155 85.4 / 0.3);
+}
+
+/* ============================================
+   LOADING BAR
+   ============================================ */
+
+.scan-item-loader {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+  border-radius: 0 0 2px 2px;
+}
+
+.loader-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: loaderSlide 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--item-index) * 0.1s);
+}
+
+@keyframes loaderSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.scan-item-loader.cleaning .loader-bar {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ============================================
+   PROGRESS BAR (scanning state)
+   ============================================ */
+
+.scan-item-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+  width: 100%;
+}
+
+.scan-item-progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scan-item-progress-percent {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--accent);
+  min-width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.scan-item-progress-path {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   CLEAN ACTION
+   ============================================ */
+
+.clean-action {
+  margin-top: 0;
+  padding-top: 16px;
+  flex-shrink: 0;
+  max-width: 420px;
+  align-self: center;
+  width: 100%;
+}
+
+/* Override Vulpes button label for action buttons with trailing chevron */
+.clean-action-btn .vulpes-button__label {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.clean-action-btn .vulpes-button__label svg:last-child {
+  margin-right: -0.25rem;
+}
+
+.all-clear-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .scan-page.app {
+    padding: 0.5rem 1rem 0.75rem;
+    padding-top: calc(0.5rem + 28px);
+  }
+
+  .scan-hero {
+    padding: 10px 12px 12px;
+  }
+
+  .scan-hero-found {
+    font-size: var(--text-4xl);
+  }
+
+  .scan-hero-selected {
+    font-size: var(--text-xl);
+  }
+
+  .scan-item {
+    padding: 8px 14px 8px 10px;
+  }
+
+  .scan-item-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .scan-item-title {
+    font-size: var(--text-md);
+  }
+
+  .scan-item-selected {
+    font-size: var(--text-xl);
+  }
+}

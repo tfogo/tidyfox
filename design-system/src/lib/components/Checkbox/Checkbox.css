@@ -1,0 +1,78 @@
+.vulpes-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.vulpes-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.vulpes-checkbox__box {
+  position: relative;
+  display: inline-block;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+/* Sizes */
+.vulpes-checkbox--sm .vulpes-checkbox__box {
+  width: 16px;
+  height: 16px;
+}
+
+.vulpes-checkbox--md .vulpes-checkbox__box {
+  width: 18px;
+  height: 18px;
+}
+
+/* Checked state */
+.vulpes-checkbox__input:checked + .vulpes-checkbox__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.vulpes-checkbox__input:checked + .vulpes-checkbox__box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+/* Indeterminate state */
+.vulpes-checkbox__input:indeterminate + .vulpes-checkbox__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.vulpes-checkbox__input:indeterminate + .vulpes-checkbox__box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 2px;
+  background: white;
+  transform: translate(-50%, -50%);
+}
+
+/* Label */
+.vulpes-checkbox__label {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  line-height: var(--leading-none);
+}

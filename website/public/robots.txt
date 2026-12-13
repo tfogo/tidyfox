@@ -1,0 +1,8 @@
+# TidyFox - https://tidyfox.app
+# Allow all crawlers for maximum discoverability
+
+User-agent: *
+Allow: /
+
+# Point LLMs to structured info
+# See: https://llmstxt.org

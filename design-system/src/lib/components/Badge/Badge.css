@@ -1,0 +1,41 @@
+.vulpes-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: var(--leading-none);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.vulpes-badge--sm {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+}
+
+/* Variants */
+.vulpes-badge--accent {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.vulpes-badge--success {
+  background: var(--success-subtle);
+  color: var(--success);
+}
+
+.vulpes-badge--warning {
+  background: oklch(78.9% 0.171 70.1 / 0.1);
+  color: var(--warning);
+}
+
+.vulpes-badge--danger {
+  background: oklch(63.7% 0.237 25.331 / 0.1);
+  color: var(--destructive);
+}
+
+.vulpes-badge--neutral {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}

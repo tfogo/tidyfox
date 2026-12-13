@@ -1,0 +1,366 @@
+/* ============================================ */
+/* Global Styles - Variables, Reset, Layout     */
+/* ============================================ */
+
+:root {
+    /* Font aliases — Vulpes uses --font-sans / --font-mono */
+    --font-ui: var(--font-sans);
+    --font-system-mono: var(--font-mono);
+
+    /* Surface aliases — mapped from Vulpes tokens */
+    --bg-deep: var(--bg-primary);
+    --bg-dark: var(--bg-secondary);
+    --bg-card: var(--bg-tertiary);
+    --bg-card-hover: var(--bg-hover);
+
+    /* Accent aliases */
+    --accent-primary: var(--accent);
+    --accent-secondary: var(--accent-light);
+    --accent-glow: var(--accent-glow);
+
+    /* Text — pass through Vulpes (--text-primary, --text-secondary, --text-muted already defined) */
+
+    /* Border alias */
+    --border-subtle: var(--border);
+
+    /* Composite tokens (not in Vulpes) */
+    --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    --color-success: var(--success);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    line-height: 1.6;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Centered heading (and optional intro) at the top of a section */
+.section-header {
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.section-header h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-system-mono);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+}
+
+.section-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+}
+
+@media (max-width: 480px) {
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================ */
+/* Container & Section Base                     */
+/* ============================================ */
+
+.site-section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================ */
+/* Navigation                                   */
+/* ============================================ */
+
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    background: oklch(0% 0 0 / 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.nav-logo img {
+    width: 36px;
+    height: 36px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a:not(.action-link) {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:not(.action-link):hover {
+    color: var(--text-primary);
+}
+
+/* Keep the two buttons closer together than the text links */
+.nav-links .action-link + .action-link {
+    margin-left: -1.25rem;
+}
+
+/* ============================================ */
+/* Footer                                       */
+/* ============================================ */
+
+footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-deep);
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logo {
+    width: 32px;
+    height: 32px;
+}
+
+.footer-brand p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--text-primary);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* ============================================ */
+/* Buttons                                      */
+/* ============================================ */
+
+.action-link {
+    text-decoration: none;
+}
+
+/* ============================================ */
+/* Final CTA                                    */
+/* ============================================ */
+
+.final-cta {
+    background: var(--bg-dark);
+    text-align: center;
+    padding: 8rem 2rem;
+}
+
+.final-cta h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-system-mono);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+}
+
+.final-cta p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Download + GitHub button pair (Final CTA, Free and open source) */
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+/* ============================================ */
+/* Responsive - Global                          */
+/* ============================================ */
+
+@media (max-width: 640px) {
+    .nav-links {
+        display: none;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Fix content centering - ensure proper padding */
+    body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .site-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    /* Navigation fixes - not sticky on mobile for more content space */
+    .site-nav {
+        position: relative;
+        padding: 0.75rem 1rem;
+    }
+
+    .nav-logo span {
+        font-size: 1.1rem;
+    }
+
+    .nav-logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Section headers */
+    .section-header {
+        margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+
+    /* Final CTA mobile */
+    .final-cta {
+        padding: 4rem 1.25rem;
+    }
+
+    .final-cta h2 {
+        font-size: 1.75rem;
+    }
+
+    .final-cta p {
+        font-size: 1rem;
+    }
+
+    .cta-buttons {
+        display: grid;
+        gap: 0.7rem;
+    }
+
+    /* Footer mobile */
+    footer {
+        padding: 2rem 1.25rem;
+    }
+
+    .footer-links {
+        gap: 0.75rem 1.25rem;
+    }
+
+    .footer-links a {
+        font-size: 0.8rem;
+    }
+}

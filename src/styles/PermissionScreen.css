@@ -1,0 +1,147 @@
+/* Permission Screen Styles */
+
+.permission-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  padding: 1rem;
+  padding-top: calc(1rem + 28px);
+  background: var(--bg-primary);
+  position: relative;
+  -webkit-app-region: drag;
+}
+
+.permission-content {
+  max-width: 440px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  -webkit-app-region: no-drag;
+}
+
+.permission-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.permission-hero {
+  margin-bottom: 1.25rem;
+}
+
+.permission-hero h2 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.permission-hero p {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  max-width: 360px;
+}
+
+.permission-steps-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.step-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  color: oklch(100% 0 0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+}
+
+/* Trust badges */
+.permission-trust {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  text-align: left;
+}
+
+.permission-trust .trust-item svg {
+  color: var(--success);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.trust-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.trust-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.permission-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: 320px;
+  width: 100%;
+  margin-top: 1.25rem;
+  -webkit-app-region: no-drag;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .permission-trust {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .trust-item {
+    justify-content: center;
+  }
+}
