@@ -12,7 +12,6 @@ import './styles/global.css'
 import './styles/hero.css'
 import './styles/mac-window.css'
 import './styles/feature-tour.css'
-import './styles/open-source.css'
 import './styles/faq.css'
 
 function ScrollToTop() {
